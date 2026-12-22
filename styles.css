@@ -149,3 +149,61 @@ input {
         align-items: stretch;
     }
 }
+
+
+.login-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(circle at center, #350609, #080808 65%);
+    padding: 20px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 400px;
+    padding: 40px 30px;
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 15px 60px #000;
+}
+
+.login-box h1 {
+    font-size: 24px;
+    letter-spacing: 1px;
+}
+
+.login-box h1 span {
+    color: #e50914;
+}
+
+.subtitle {
+    color: #e50914;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin: 15px 0 30px;
+}
+
+.login-box form {
+    display: grid;
+    gap: 15px;
+}
+
+.login-box input {
+    width: 100%;
+}
+
+.login-box button {
+    padding: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+#message {
+    color: #ff7777;
+    font-size: 12px;
+    margin-top: 15px;
+}
