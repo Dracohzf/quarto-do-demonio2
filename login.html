@@ -4,28 +4,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+
     <title>Login | Quarto do Demônio</title>
-    <link rel="stylesheet" href="styles.css">
+
+    <link rel="stylesheet" href="styles.css?v=2">
 </head>
+
 <body class="login-page">
 
-    <div class="login-box">
+    <main class="login-box">
+
         <h1>QUARTO <span>DO DEMÔNIO</span></h1>
+
         <p class="subtitle">ACESSO RESTRITO</p>
 
         <form id="loginForm">
-            <input id="email" type="email"
-                placeholder="Seu e-mail" required>
 
-            <input id="password" type="password"
-                placeholder="Sua senha" required>
+            <input
+                id="email"
+                type="email"
+                placeholder="Seu e-mail"
+                autocomplete="username"
+                required
+            >
 
-            <button type="submit">ENTRAR</button>
+            <input
+                id="password"
+                type="password"
+                placeholder="Sua senha"
+                autocomplete="current-password"
+                required
+            >
+
+            <button id="loginButton" type="submit">
+                ENTRAR
+            </button>
+
         </form>
 
-        <p id="message"></p>
-    </div>
+        <p id="message" role="status" aria-live="polite"></p>
 
-    <script type="module" src="login.js"></script>
+    </main>
+
+    <script type="module" src="login.js?v=3"></script>
+
 </body>
 </html>
