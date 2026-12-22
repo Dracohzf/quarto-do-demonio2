@@ -4,38 +4,141 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+
     <title>Quarto do Demônio</title>
-    <link rel="stylesheet" href="styles.css">
+
+    <link rel="stylesheet" href="styles.css?v=3">
 </head>
+
 <body>
 
     <header>
         <h1>QUARTO <span>DO DEMÔNIO</span></h1>
+
         <nav>
             <a href="#inicio">Início</a>
             <a href="#biblioteca">Biblioteca</a>
+
+            <button id="adminNavBtn" hidden>
+                Painel Admin
+            </button>
+
             <button id="logoutBtn">Sair</button>
         </nav>
     </header>
 
     <main id="inicio">
+
         <section class="hero">
             <p class="tag">BIBLIOTECA PRIVADA</p>
+
             <h2>ENTRE NO <span>QUARTO.</span></h2>
+
             <p>Seu espaço exclusivo para assistir vídeos.</p>
         </section>
 
+        <!-- BIBLIOTECA -->
+
         <section id="biblioteca">
+
             <div class="section-title">
                 <h2>Minha Biblioteca</h2>
-                <input type="search" id="searchInput"
-                    placeholder="Pesquisar vídeos...">
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Pesquisar vídeos..."
+                >
             </div>
 
             <div id="videoGrid" class="video-grid"></div>
+
         </section>
+
+        <!-- PAINEL ADMINISTRATIVO -->
+
+        <section id="adminPanel" hidden>
+
+            <div class="section-title">
+                <h2>Painel <span>Administrativo</span></h2>
+            </div>
+
+            <div class="admin-container">
+
+                <div class="admin-card">
+
+                    <h3>Adicionar novo vídeo</h3>
+
+                    <form id="uploadForm">
+
+                        <label for="videoTitle">
+                            Título do vídeo
+                        </label>
+
+                        <input
+                            type="text"
+                            id="videoTitle"
+                            placeholder="Digite o título"
+                            required
+                        >
+
+                        <label for="videoDescription">
+                            Descrição
+                        </label>
+
+                        <textarea
+                            id="videoDescription"
+                            placeholder="Descrição do vídeo..."
+                            rows="4"
+                        ></textarea>
+
+                        <label for="videoFile">
+                            Arquivo de vídeo
+                        </label>
+
+                        <input
+                            type="file"
+                            id="videoFile"
+                            accept="video/*"
+                            required
+                        >
+
+                        <button type="submit" id="uploadButton">
+                            ADICIONAR VÍDEO
+                        </button>
+
+                        <p id="uploadMessage"></p>
+
+                    </form>
+
+                </div>
+
+                <div class="admin-card">
+
+                    <h3>Gerenciar biblioteca</h3>
+
+                    <p>
+                        Os vídeos cadastrados aparecerão na biblioteca
+                        e poderão ser gerenciados aqui.
+                    </p>
+
+                    <div id="adminVideoList"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
     </main>
 
-    <script type="module" src="app.js"></script>
+    <footer>
+        <p>QUARTO DO DEMÔNIO © 2026</p>
+        <p>ACESSO RESTRITO</p>
+    </footer>
+
+    <script type="module" src="app.js?v=3"></script>
+
 </body>
 </html>
