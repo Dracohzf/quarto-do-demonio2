@@ -39,13 +39,16 @@ form.addEventListener("submit", async (event) => {
 
         if (roleError) {
             console.error("Erro ao verificar permissão:", roleError);
-            message.textContent = "Erro ao verificar autorização.";
-            await supabase.auth.signOut();
+
+            message.textContent =
+                "Erro ao verificar permissão: " + roleError.message;
+
             return;
         }
 
         if (!role || !["admin", "viewer"].includes(role.role)) {
             await supabase.auth.signOut();
+
             message.textContent = "Usuário sem autorização.";
             return;
         }
@@ -55,7 +58,9 @@ form.addEventListener("submit", async (event) => {
         window.location.href = "index.html";
 
     } catch (error) {
-        console.error(error);
-        message.textContent = "Erro de conexão. Tente novamente.";
+        console.error("Erro inesperado:", error);
+
+        message.textContent =
+            "Erro de conexão: " + error.message;
     }
 });
