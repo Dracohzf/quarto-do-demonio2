@@ -2,8 +2,8 @@
 import { createClient } from
 "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-const SUPABASE_URL = "SUA_URL";
-const SUPABASE_KEY = "SUA_CHAVE_PUBLICA";
+const SUPABASE_URL = "https://enptcbqpdsqwbroybojk.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_mDUnLNChrpYt68u32_JFUw_HRVafXBx";
 
 const supabase = createClient(
     SUPABASE_URL,
