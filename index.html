@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quarto do Demônio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>QUARTO <span>DO DEMÔNIO</span></h1>
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#biblioteca">Biblioteca</a>
+            <button id="logoutBtn">Sair</button>
+        </nav>
+    </header>
+
+    <main id="inicio">
+        <section class="hero">
+            <p class="tag">BIBLIOTECA PRIVADA</p>
+            <h2>ENTRE NO <span>QUARTO.</span></h2>
+            <p>Seu espaço exclusivo para assistir vídeos.</p>
+        </section>
+
+        <section id="biblioteca">
+            <div class="section-title">
+                <h2>Minha Biblioteca</h2>
+                <input type="search" id="searchInput"
+                    placeholder="Pesquisar vídeos...">
+            </div>
+
+            <div id="videoGrid" class="video-grid"></div>
+        </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
