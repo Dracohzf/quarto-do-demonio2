@@ -2,37 +2,85 @@
 import { createClient } from
 "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-const SUPABASE_URL = "https://enptcbqpdsqwbroybojk.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://enptcbqpdsqwbroybojk.supabase.co";
+
 const SUPABASE_KEY = "sb_publishable_mDUnLNChrpYt68u32_JFUw_HRVafXBx";
 
-const supabase = createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const grid = document.getElementById("videoGrid");
+const videoGrid = document.getElementById("videoGrid");
+const searchInput = document.getElementById("searchInput");
+const logoutBtn = document.getElementById("logoutBtn");
 
-async function carregarVideos() {
-    const { data: videos, error } = await supabase
+let videos = [];
+
+async function checkAccess() {
+    const { data: sessionData, error: sessionError } =
+        await supabase.auth.getSession();
+
+    if (sessionError || !sessionData.session) {
+        window.location.href = "login.html";
+        return false;
+    }
+
+    const user = sessionData.session.user;
+
+    const { data: role, error: roleError } = await supabase
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+    if (roleError || !role ||
+        !["admin", "viewer"].includes(role.role)) {
+
+        await supabase.auth.signOut();
+        window.location.href = "login.html";
+        return false;
+    }
+
+    return true;
+}
+
+async function loadVideos() {
+    videoGrid.innerHTML = "<p>Carregando biblioteca...</p>";
+
+    const { data, error } = await supabase
         .from("library_videos")
         .select("*")
         .order("created_at", { ascending: false });
 
     if (error) {
-        grid.textContent = "Erro ao carregar biblioteca.";
         console.error(error);
+        videoGrid.innerHTML =
+            "<p>Não foi possível carregar os vídeos.</p>";
         return;
     }
 
-    grid.innerHTML = "";
+    videos = data || [];
+    renderVideos(videos);
+}
 
-    videos.forEach(video => {
-        const card = document.createElement("div");
+async function renderVideos(list) {
+    videoGrid.innerHTML = "";
+
+    if (list.length === 0) {
+        videoGrid.innerHTML = "<p>Nenhum vídeo encontrado.</p>";
+        return;
+    }
+
+    for (const video of list) {
+        const { data: file, error } = await supabase.storage
+            .from("private-videos")
+            .createSignedUrl(video.storage_path, 3600);
+
+        if (error) {
+            console.error("Erro ao gerar vídeo:", error);
+            continue;
+        }
+
+        const card = document.createElement("article");
         card.className = "video-card";
-
-        const img = document.createElement("img");
-        img.src = video.cover_url || "";
-        img.alt = video.title;
 
         const title = document.createElement("h3");
         title.textContent = video.title;
@@ -40,76 +88,51 @@ async function carregarVideos() {
         const description = document.createElement("p");
         description.textContent = video.description || "";
 
-        card.append(img, title, description);
+        const player = document.createElement("video");
+        player.src = file.signedUrl;
+        player.controls = true;
+        player.preload = "metadata";
+        player.playsInline = true;
 
-        card.onclick = () => assistir(video);
+        card.appendChild(player);
+        card.appendChild(title);
+        card.appendChild(description);
 
-        grid.appendChild(card);
-    });
-}
-
-async function assistir(video) {
-    const { data, error } = await supabase.storage
-        .from("private-videos")
-        .createSignedUrl(video.storage_path, 3600);
-
-    if (error) {
-        alert("Não foi possível abrir o vídeo.");
-        return;
+        videoGrid.appendChild(card);
     }
-
-    const player = document.createElement("video");
-    player.src = data.signedUrl;
-    player.controls = true;
-    player.autoplay = true;
-    player.style.width = "100%";
-    player.style.maxHeight = "70vh";
-
-    const janela = document.createElement("div");
-    janela.style.cssText =
-        "position:fixed;inset:0;background:#000e;z-index:9999;" +
-        "display:grid;place-items:center;padding:20px";
-
-    const fechar = document.createElement("button");
-    fechar.textContent = "Fechar";
-    fechar.onclick = () => {
-        player.pause();
-        janela.remove();
-    };
-
-    const conteudo = document.createElement("div");
-    conteudo.append(player, fechar);
-    janela.append(conteudo);
-    document.body.append(janela);
 }
 
-document.getElementById("searchInput")
-    .addEventListener("input", e => {
-        const termo = e.target.value.toLowerCase();
+if (searchInput) {
+    searchInput.addEventListener("input", () => {
+        const term = searchInput.value.toLowerCase().trim();
 
-        document.querySelectorAll(".video-card")
-            .forEach(card => {
-                card.style.display =
-                    card.textContent.toLowerCase().includes(termo)
-                    ? "" : "none";
-            });
+        const filtered = videos.filter(video =>
+            (video.title || "").toLowerCase().includes(term) ||
+            (video.description || "").toLowerCase().includes(term)
+        );
+
+        renderVideos(filtered);
     });
+}
 
-document.getElementById("logoutBtn")
-    .onclick = async () => {
+if (logoutBtn) {
+    logoutBtn.addEventListener("click", async () => {
         await supabase.auth.signOut();
-        location.reload();
-    };
+        window.location.href = "login.html";
+    });
+}
 
-async function iniciar() {
-    const { data } = await supabase.auth.getSession();
-
-    if (!data.session) {
-        location.href = "login.html";
+async function startApp() {
+    if (!videoGrid) {
+        console.error("Elemento videoGrid não encontrado.");
         return;
     }
 
-    carregarVideos();
+    const authorized = await checkAccess();
+
+    if (authorized) {
+        await loadVideos();
+    }
 }
 
-iniciar();
+startApp();
