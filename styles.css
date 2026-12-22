@@ -5,6 +5,10 @@
     box-sizing: border-box;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 body {
     background: #080808;
     color: white;
@@ -51,6 +55,12 @@ button {
     padding: 11px 18px;
     border-radius: 4px;
     cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    background: #b80710;
+    transform: translateY(-1px);
 }
 
 .hero {
@@ -91,12 +101,20 @@ button {
     margin-bottom: 30px;
 }
 
-input {
+input,
+textarea {
     background: #191919;
     border: 1px solid #333;
     padding: 13px;
     color: white;
     border-radius: 5px;
+    font-family: Arial, sans-serif;
+    outline: none;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #e50914;
 }
 
 .video-grid {
@@ -109,18 +127,18 @@ input {
     background: #171717;
     border-radius: 6px;
     overflow: hidden;
-    cursor: pointer;
     transition: .2s;
 }
 
 .video-card:hover {
-    transform: scale(1.04);
+    transform: scale(1.03);
 }
 
-.video-card img {
+.video-card video {
     width: 100%;
-    aspect-ratio: 16/9;
-    object-fit: cover;
+    aspect-ratio: 16 / 9;
+    display: block;
+    background: #000;
 }
 
 .video-card h3 {
@@ -134,29 +152,128 @@ input {
     font-size: 12px;
 }
 
-@media(max-width:600px) {
-    header {
-        flex-wrap: wrap;
-        gap: 15px;
-    }
+/* PAINEL ADMINISTRATIVO */
 
-    nav {
-        gap: 12px;
-    }
-
-    .section-title {
-        flex-direction: column;
-        align-items: stretch;
-    }
+#adminPanel {
+    margin: 30px auto;
+    padding: 35px;
+    width: 88%;
+    max-width: 1200px;
+    background: #111;
+    border: 1px solid #292929;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px #0008;
 }
 
+#adminPanel h2 {
+    font-size: 26px;
+    margin-bottom: 30px;
+    border-left: 4px solid #e50914;
+    padding-left: 14px;
+}
+
+#adminPanel h3 {
+    font-size: 19px;
+    margin-bottom: 20px;
+    color: #eee;
+}
+
+#uploadForm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    padding: 25px;
+    background: #181818;
+    border: 1px solid #303030;
+    border-radius: 8px;
+}
+
+#uploadForm label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    color: #ccc;
+    font-size: 14px;
+}
+
+#uploadForm input,
+#uploadForm textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 14px;
+}
+
+#uploadForm textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+#uploadForm input[type="file"] {
+    padding: 10px;
+    font-size: 12px;
+}
+
+#uploadButton {
+    align-self: end;
+    min-height: 44px;
+    font-weight: bold;
+    letter-spacing: .5px;
+}
+
+#uploadMessage {
+    grid-column: 1 / -1;
+    color: #ff7777;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+#adminPanel > h3:nth-of-type(2) {
+    margin-top: 35px;
+}
+
+#adminVideoList {
+    display: grid;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.admin-video-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 17px;
+    background: #1a1a1a;
+    border: 1px solid #303030;
+    border-radius: 7px;
+}
+
+.admin-video-item strong {
+    flex: 1;
+    min-width: 150px;
+    color: #fff;
+}
+
+.admin-video-item button {
+    padding: 9px 15px;
+}
+
+.admin-video-item button:last-child {
+    background: #8d080e;
+}
+
+#adminNavBtn {
+    background: #e50914;
+}
+
+/* LOGIN */
 
 .login-page {
     min-height: 100vh;
     display: grid;
     place-items: center;
-    background:
-        radial-gradient(circle at center, #350609, #080808 65%);
+    background: radial-gradient(circle at center, #350609, #080808 65%);
     padding: 20px;
 }
 
@@ -206,4 +323,37 @@ input {
     color: #ff7777;
     font-size: 12px;
     margin-top: 15px;
+}
+
+/* RESPONSIVIDADE */
+
+@media(max-width: 700px) {
+    header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .section-title {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #adminPanel {
+        width: 94%;
+        padding: 18px;
+    }
+
+    #uploadForm {
+        grid-template-columns: 1fr;
+        padding: 16px;
+    }
+
+    .admin-video-item {
+        align-items: stretch;
+    }
 }
